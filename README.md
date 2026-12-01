@@ -2,6 +2,7 @@
 
 **Live app:** https://g51zz-3001.aiccloud.online/
 **Repo:** https://github.com/GamemakerY/sketchbrief
+**Source mirror:** https://g51zz-3001.aiccloud.online/source (served by the running app)
 
 Paste a messy brief (WhatsApp plan, email thread, half-baked idea). Get back a structured JSON brief a team can act on.
 

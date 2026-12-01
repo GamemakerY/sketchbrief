@@ -9,8 +9,8 @@ import time
 import urllib.error
 import urllib.request
 
-from fastapi import FastAPI, Request
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 
 MODEL = os.environ.get("SB_MODEL", "deepseek/deepseek-chat-v3.1")
@@ -132,3 +132,27 @@ async def healthz():
 @app.get("/")
 async def index():
     return FileResponse(os.path.join(ROOT, "static", "index.html"))
+
+
+# Readable source, so the code is viewable even before the GitHub repo is public.
+SOURCE_FILES = ["README.md", "app.py", "static/index.html", "requirements.txt"]
+
+
+@app.get("/source", response_class=HTMLResponse)
+async def source_index():
+    links = "".join(
+        f'<li><a href="/source/{name}">{name}</a></li>' for name in SOURCE_FILES
+    )
+    return f"""<!doctype html><html><head><meta charset="utf-8"><title>SketchBrief source</title>
+<style>body{{font-family:ui-monospace,Menlo,monospace;background:#FAF6EF;color:#14110B;padding:32px;line-height:1.7}}
+a{{color:#14110B}}h1{{font-family:ui-rounded,system-ui,sans-serif}}li{{margin:4px 0}}</style></head>
+<body><h1>SketchBrief source</h1>
+<p>Same files as the repo, served straight off the running app.</p>
+<ul>{links}</ul></body></html>"""
+
+
+@app.get("/source/{name:path}", response_class=PlainTextResponse)
+async def source_file(name: str):
+    if name not in SOURCE_FILES:
+        raise HTTPException(status_code=404, detail="not a published source file")
+    return PlainTextResponse(open(os.path.join(ROOT, name), encoding="utf-8").read())
