@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SketchBrief - messy brief in, clean JSON out</title>
+<title>SketchBrief</title>
 <style>
 :root{
   --bg:#FAF6EF; --paper:#fff; --ink:#14110B; --dim:#7A7167;
@@ -30,8 +30,6 @@ header{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:4px
 h1{font-size:40px;line-height:1;margin:0;letter-spacing:-1px}
 h1 .hi{background:var(--amber);border:3px solid var(--ink);border-radius:14px 10px 15px 11px/11px 15px 10px 14px;
   padding:0 10px 4px;box-shadow:4px 4px 0 var(--ink);display:inline-block;transform:rotate(-1.6deg)}
-.tag{margin-left:auto;font-size:14px;color:var(--dim);max-width:340px;line-height:1.45;padding:6px 2px}
-.tag b{color:var(--ink)}
 
 .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;margin-top:24px}
 @media(max-width:880px){.grid{grid-template-columns:1fr}}
@@ -113,7 +111,6 @@ pre{background:#17140E;color:#F5EFE2;border:3px solid var(--ink);border-radius:1
 <div class="wrap">
   <header>
     <h1>Sketch<span class="hi">Brief</span></h1>
-    <div class="tag"><b>Messy brief in, clean JSON out.</b> Paste a wall of text, get a structured brief a team can act on. If the model stalls, it says so politely and keeps your text.</div>
   </header>
 
   <div class="grid">
