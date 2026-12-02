@@ -44,11 +44,11 @@ curl -X POST localhost:3002/api/extract -H 'Content-Type: application/json' \
 # {"ok":false,"error":{"code":"model_timeout","message":"The model took too long ..."}}  # 504
 ```
 
-## Three lines: what the AI wrote, what I fixed
+## What the AI wrote and what I fixed
 
-- **AI wrote:** the first pass of the FastAPI handler, the OpenRouter call, and the cartoon UI (ink outlines, hard offset shadows, wobbly radii, squiggle underlines).
-- **I fixed:** timeout classification. `urllib` raises socket timeouts as `URLError`, so a slow model was reported as "provider down"; mapping `e.reason` to `TimeoutError` gave the right code and the right sentence.
-- **I fixed:** the retry loop and the error contract (`{ok, data, meta}` / `{ok, error}`) plus the UI states for all four failures, and the JSON highlighter that runs in one regex pass instead of per-token DOM nodes.
+- **AI wrote:** the first pass in one go, the FastAPI endpoint, the OpenRouter call and the whole front end.
+- **I tested it** and found the timeout bug: when the model was slow, the app reported "provider down", so a stall looked like an outage.
+- **I fixed** that error handling, tightened the retry, and cleaned up the UI.
 
 ## Run it
 
